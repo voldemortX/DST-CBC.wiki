@@ -4,6 +4,8 @@ First of all, you should've read the paper.
 
 If you've read the paper, you'll find **DST-CBC** has two parts, i.e. DST & CBC.
 
+## Main algorithm breakdown
+
 DST is a loss correction scheme in training, thus it is implemented as a customized loss class in *losses.py*.
 
 Specifically, in these few lines of code:
@@ -40,4 +42,7 @@ The curriculum can be seen as iterations of a class-balanced pseudo labeling pro
 Note that possible change on the data structure like the use of heaps, or try to use a buffer to avoid concatenation operations in step 1, or store predictions in step 1 might further make the CBC part more efficient. But the whole process only takes a few minutes in practice, so we didn't bother to further improve it.
 
 If you can boost the efficiency, you're welcomed to open a PR.
-  
+
+## Deeper understanding
+
+To read the whole code, you should start with *main.py* and then the .py files it imports. Other main*.py files are for various ablation studies.
