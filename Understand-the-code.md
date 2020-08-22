@@ -33,7 +33,7 @@ Our implementation of the main algorithm is the two functions in *all_utils.py* 
 
 The curriculum can be seen as iterations of a class-balanced pseudo labeling process. And a class-balanced labeling process is implemented as 3 steps in our code:
 
-1. One forward pass of all unlabeled data and accumulate all prediction confidences in a numpy array each for every class (Since GPU memory is limited). Beware *all* unlabeled data is actually only 1/16 in practice, as we find this sampling ratio is enough.
+1. One forward pass of all unlabeled data and accumulate all prediction confidences in a numpy array each for every class (Since GPU memory is limited). Beware *all* unlabeled data is actually sampled by 1/16 in practice, as we find this sampling ratio yields both good accuracy and speed.
 
 2. When we have got loads of pixels' predictions, we sort them and find the confidence threshold. For instance, if we are selecting top 20% pseudo labels in this process then we find the confidence ranked at exactly 20% for every class and record them.
 
