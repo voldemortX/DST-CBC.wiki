@@ -1,1 +1,1 @@
-Welcome to the DST-CBC wiki!
+Welcome to the DMT wiki!
